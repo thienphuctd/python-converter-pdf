@@ -53,7 +53,7 @@ def convert_pdf_to_json(pdf_path: str, output_json_path: str = "output_result.js
 
         print("🤖 AI đang đọc và xử lý PDF...")
         response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model="models/gemini-1.5-flash",
             contents=[uploaded_file, prompt],
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",
