@@ -7,7 +7,10 @@ import google.generativeai as genai
 # -------------------------------------------------------------
 # Khuyên dùng: Đặt API Key trong biến môi trường GEMINI_API_KEY
 # Hoặc điền trực tiếp API Key của bạn vào chuỗi bên dưới (chỉ dùng khi test)
-API_KEY = os.getenv("GEMINI_API_KEY") 
+API_KEY = os.getenv("GEMINI_API_KEY")
+
+if not API_KEY:
+    raise ValueError("Lỗi: Không tìm thấy GEMINI_API_KEY trong biến môi trường!")
 
 genai.configure(api_key=API_KEY)
 
